@@ -1,0 +1,450 @@
+body,
+#root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f5d6e6 0%, #b8c6ff 100%);
+}
+
+.quote-app {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: none;
+}
+
+.quote-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1),
+    0 1.5px 6px 0 rgba(184, 198, 255, 0.1);
+  border: 1.5px solid #f0f0f0;
+  padding: 2.5rem 2rem 2rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  min-width: 280px;
+  min-height: 340px;
+  height: 400px;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s, transform 0.2s;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+.quote-card:hover,
+.quote-card:active {
+  box-shadow: 0 12px 36px 0 rgba(31, 38, 135, 0.16),
+    0 2px 12px 0 rgba(184, 198, 255, 0.13);
+  transform: scale(1.015);
+}
+
+.quote-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #b8c6ff 0%, #f5d6e6 100%);
+  opacity: 0.13;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.quote-card.fade-in {
+  animation: fadeIn 0.5s;
+}
+.quote-card.fade-out {
+  opacity: 0.5;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-text {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #232946;
+  margin-bottom: 1.3rem;
+  text-align: center;
+  z-index: 1;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.quote-meta {
+  font-size: 1.05rem;
+  color: #888;
+  margin-bottom: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.quote-author {
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  color: #4b6cb7;
+}
+
+.quote-book {
+  font-style: italic;
+  color: #b06ab3;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  z-index: 1;
+}
+
+.like-btn,
+.share-btn {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.1);
+  position: relative;
+  letter-spacing: 0.01em;
+}
+.like-btn.liked {
+  background: #ffb3c6;
+  color: #d72660;
+  box-shadow: 0 2px 12px rgba(255, 179, 198, 0.18);
+}
+.like-btn:hover,
+.share-btn:hover {
+  background: #554ee0;
+  color: #fff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.quote-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  flex-direction: row !important;
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quote-nav button {
+  background: #fff;
+  color: #6c63ff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 1rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border 0.2s, transform 0.1s;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.07);
+}
+.quote-nav button:hover {
+  background: #f5f6ff;
+  color: #554ee0;
+  border: 1.5px solid #6c63ff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.modern-quote-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  min-width: 240px;
+  min-height: 420px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.13),
+    0 1.5px 6px 0 rgba(184, 198, 255, 0.1);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #fff;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.modern-quote-card .card-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+.modern-quote-card .card-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 40, 0.18) 0%,
+    rgba(30, 30, 40, 0.38) 100%
+  );
+  z-index: 2;
+}
+.modern-quote-card .card-top-bar {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+.card-status {
+  display: flex;
+  align-items: center;
+  font-size: 0.98rem;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+.status-dot {
+  width: 0.7em;
+  height: 0.7em;
+  background: #6c63ff;
+  border-radius: 50%;
+  margin-right: 0.5em;
+  display: inline-block;
+}
+.card-menu {
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0.7;
+  user-select: none;
+}
+.modern-quote-card .card-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.8rem 1.2rem 1.2rem 1.2rem;
+  flex: 1 1 auto;
+}
+.modern-quote-card .quote-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.1rem;
+  text-align: center;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+.modern-quote-card .quote-meta {
+  font-size: 1.02rem;
+  color: #e0e0e0;
+  margin-bottom: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.13);
+}
+.modern-quote-card .quote-author {
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+  color: #ffe082;
+}
+.modern-quote-card .quote-book {
+  font-style: italic;
+  color: #b8c6ff;
+}
+.card-bottom-bar {
+  position: relative;
+  z-index: 5;
+  background: #fff;
+  border-top-left-radius: 1.2rem;
+  border-top-right-radius: 1.2rem;
+  box-shadow: 0 -2px 12px rgba(31, 38, 135, 0.07);
+  padding: 1.1rem 1.2rem 0.7rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.card-actions {
+  display: flex;
+  gap: 0.7rem;
+}
+.card-actions .like-btn,
+.card-actions .share-btn {
+  background: #f5f6ff;
+  color: #6c63ff;
+  border: none;
+  border-radius: 50%;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 1px 4px rgba(108, 99, 255, 0.08);
+  transition: background 0.18s, color 0.18s, transform 0.1s;
+  cursor: pointer;
+}
+.card-actions .like-btn.liked {
+  background: #ffb3c6;
+  color: #d72660;
+}
+.card-actions .like-btn:hover,
+.card-actions .share-btn:hover {
+  background: #6c63ff;
+  color: #fff;
+  transform: scale(1.08);
+}
+.card-pagination {
+  font-size: 1.08rem;
+  color: #6c63ff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 600px) {
+  .quote-card {
+    padding: 1.5rem 1.1rem 1.5rem 1.1rem;
+    max-width: 98vw;
+    min-width: 0;
+    min-height: 260px;
+    height: 320px;
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.13),
+      0 1.5px 6px 0 rgba(184, 198, 255, 0.1);
+  }
+  .quote-text {
+    font-size: 1.08rem;
+    word-break: break-word;
+  }
+  .quote-meta {
+    font-size: 0.98rem;
+  }
+  .quote-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .like-btn,
+  .share-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.98rem;
+    padding: 0.6rem 0;
+  }
+  .quote-nav {
+    flex-direction: row !important;
+    gap: 0.7rem;
+    font-size: 1rem;
+    margin-top: 0.7rem;
+  }
+  .quote-nav button {
+    width: auto;
+    font-size: 0.98rem;
+    padding: 0.5rem 0.9rem;
+  }
+  .quote-app {
+    padding: 0.5rem 0.1rem;
+  }
+  .modern-quote-card {
+    max-width: 98vw;
+    min-width: 0;
+    min-height: 340px;
+    height: 380px;
+  }
+  .modern-quote-card .card-content {
+    padding: 2.2rem 0.7rem 0.7rem 0.7rem;
+  }
+  .card-bottom-bar {
+    padding: 0.8rem 0.7rem 0.5rem 0.7rem;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 400px) {
+  .quote-card {
+    padding: 1rem 0.3rem 1rem 0.3rem;
+  }
+  .quote-text {
+    font-size: 0.92rem;
+  }
+  .quote-meta {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 601px) {
+  .modern-quote-card {
+    width: 340px;
+    height: 420px;
+    min-width: 340px;
+    min-height: 420px;
+    max-width: 340px;
+    max-height: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quote-app {
+    /* Remove flex-direction: row; Keep column layout for vertical stacking */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-width: 100vw;
+  }
+  .quote-nav {
+    margin-top: 1.2rem;
+    margin-bottom: 0;
+    position: relative;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+}
